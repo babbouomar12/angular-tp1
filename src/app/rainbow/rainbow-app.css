@@ -1,0 +1,24 @@
+.rainbow-container {
+  max-width: 600px;
+  margin: 100px auto;
+  text-align: center;
+}
+
+.rainbow-container h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.rainbow-container p {
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.rainbow-container input {
+  padding: 15px;
+  font-size: 1.2rem;
+  border: 2px solid;
+  border-radius: 10px;
+  transition: color 0.2s, border-color 0.2s;
+}

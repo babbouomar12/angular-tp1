@@ -10,6 +10,6 @@ export const DEFAULT_TVA = 18;
  */
 export function getDiscountRate(quantity: number): number {
  if (quantity > 15) return 0.3;
- if (quantity > 10) return 0.2;
+ if (quantity >= 10) return 0.2;
  return 0;
 }

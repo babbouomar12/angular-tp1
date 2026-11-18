@@ -1,20 +1,25 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Personne } from '../../Model/Personne';
 import { DetailCv } from '../detail-cv/detail-cv';
 import { ListeCv } from '../liste-cv/liste-cv';
+// Slide 10: the new components used by the template of this page.
+import { ListeEmbauche } from '../liste-embauche/liste-embauche';
+import { BudgetToast } from '../budget-toast/budget-toast';
+// Slide 10: the service that now provides the CV list.
+import { CvService } from '../../services/cv.service';
 
 @Component({
   selector: 'app-cv',
-  imports: [DetailCv, ListeCv],
+  // We added ListeEmbauche (hired list) and BudgetToast (alert) because cv.html now uses their tags.
+  imports: [DetailCv, ListeCv, ListeEmbauche, BudgetToast],
   templateUrl: './cv.html',
   styleUrl: './cv.css',
 })
 export class Cv {
-  readonly personnes = [
-    new Personne(1, 'Doe', 'John', 30, 'images/rotating_card_profile3.png', 123456789, 'CEO'),
-    new Personne(2, 'Ben Ali', 'Amine', 28, 'images/rotating_card_profile.png', 21000002, 'Développeur web'),
-    new Personne(3, 'Mansour', 'Inès', 32, 'images/rotating_card_profile2.png', 21000003, 'Designer UX'),
-    new Personne(4, 'Trabelsi', 'Sarah', 29, 'images/sarah-trabelsi.svg', 21000004, 'Cheffe de projet'),
-  ];
+  // Slide 10: the 4-person array that was written here was MOVED to CvService.
+  // Now we ask the service for it: inject() gives us the shared instance,
+  // getCvs() returns the list. The template still uses "personnes" as before.
+  readonly personnes: Personne[] = inject(CvService).getCvs();
+  // The selected CV (unchanged): this component keeps the "selection" state.
   readonly selection = signal<Personne | null>(null);
 }

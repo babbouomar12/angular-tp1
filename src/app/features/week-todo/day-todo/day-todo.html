@@ -1,0 +1,29 @@
+<!-- Title of the column: the day, read from the input signal with day() -->
+<h5 class="text-center">{{ day() }}</h5>
+
+<!-- Same layout as the video: label + input, label + input, then the blue button -->
+<label class="form-label small mb-0" [for]="'name-' + day()">name</label>
+<!-- [(ngModel)]="name": two-way binding with the component field.
+     The id depends on the day so the 5 columns do not share the same id. -->
+<input type="text" class="form-control form-control-sm mb-2" [id]="'name-' + day()"
+       [(ngModel)]="name" (keyup.enter)="add()">
+
+<label class="form-label small mb-0" [for]="'content-' + day()">content</label>
+<input type="text" class="form-control form-control-sm mb-2" [id]="'content-' + day()"
+       [(ngModel)]="content" (keyup.enter)="add()">
+
+<!-- Blue "add" button (btn-primary). Click calls add() of the component. -->
+<button type="button" class="btn btn-primary btn-sm mb-3" (click)="add()">add</button>
+
+<!-- Todos of this day only (todos() is the computed list of the component) -->
+<ul class="list-group">
+  @for (todo of todos(); track todo) {
+    <li class="list-group-item d-flex justify-content-between align-items-start">
+      <!-- Name in bold, content under it -->
+      <span><strong>{{ todo.name }}</strong><br>{{ todo.content }}</span>
+      <!-- Delete button: passes this todo to remove() -->
+      <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(todo)"
+              aria-label="Delete">x</button>
+    </li>
+  }
+</ul>

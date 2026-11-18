@@ -1,0 +1,15 @@
+<!-- Small title "week todo" like in the video -->
+<h2>Exercise 9 : Week todo</h2>
+
+<!-- Bootstrap row: the columns sit side by side.
+     row-cols-1 = 1 column on small screens, row-cols-md-5 = 5 columns from medium screens up
+     (so we get the 5 columns of the video on a normal screen). g-3 = gap between columns. -->
+<div class="row row-cols-1 row-cols-md-5 g-3">
+  <!-- @for creates one column per day. track day = the day text identifies each column. -->
+  @for (day of days; track day) {
+    <div class="col">
+      <!-- [day]="day" sends the day name to the child component (parent -> child) -->
+      <app-day-todo [day]="day" />
+    </div>
+  }
+</div>

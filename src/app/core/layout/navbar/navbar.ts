@@ -18,5 +18,9 @@ export class Navbar {
  { label: 'CV', path: '/cv' },
  { label: 'Miniword', path: '/miniword' },
  { label: 'Rainbow', path: '/rainbow' },
+ // Slide 8: menu entry that goes to the Todo page
+ { label: 'Todo', path: '/todo' },
+ // Slide 9: menu entry that goes to the WeekTodo page
+ { label: 'Week Todo', path: '/week-todo' },
  ];
 }

@@ -1,0 +1,22 @@
+<!-- The list "appears" only once somebody is hired (requirement of the TP).
+     hiredList() reads the signal; .length is the number of hired people. -->
+@if (embaucheService.hiredList().length > 0) {
+  <div class="mt-4">
+    <!-- Title with the counter of hired people -->
+    <h4>Hired people ({{ embaucheService.hiredList().length }})</h4>
+    <ul class="list-group">
+      <!-- One line per hired person. track personne.id = the id identifies the line. -->
+      @for (personne of embaucheService.hiredList(); track personne.id) {
+        <li class="list-group-item d-flex align-items-center gap-3">
+          <!-- Photo, same size as in the CV list -->
+          <img [src]="personne.path" alt="" width="40" height="40"
+               class="rounded-circle object-fit-cover">
+          <!-- me-auto pushes the button to the right end of the line -->
+          <span class="me-auto">{{ personne.firstname }} {{ personne.name }} : {{ personne.job }}</span>
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="licencier(personne)"
+                  aria-label="Remove from hired">x</button>
+        </li>
+      }
+    </ul>
+  </div>
+}

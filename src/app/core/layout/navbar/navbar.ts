@@ -18,5 +18,6 @@ export class Navbar {
  { label: 'CV', path: '/cv' },
  { label: 'Miniword', path: '/miniword' },
  { label: 'Rainbow', path: '/rainbow' },
+ { label: 'Todo', path: '/todo' },
  ];
 }

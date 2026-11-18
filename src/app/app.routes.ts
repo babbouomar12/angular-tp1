@@ -4,6 +4,7 @@ import { TtcCalculator } from './features/ttc-calculator/ttc-calculator';
 import {Rainbow} from './rainbow/rainbow-app';
 import { Cv } from './cvLib/cv/cv';
 import { Miniword } from './miniword/miniword';
+import { TodoComponent } from './todo/todo.component';
 
 export const routes: Routes = [
  { path: '', pathMatch: 'full', redirectTo: 'color' },
@@ -12,4 +13,5 @@ export const routes: Routes = [
  { path: 'cv', component: Cv },
  { path: 'miniword', component: Miniword },
  { path: 'rainbow', component: Rainbow },
+ { path: 'todo', component: TodoComponent },
 ];

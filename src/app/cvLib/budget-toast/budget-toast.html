@@ -1,16 +1,8 @@
-<!-- Bootstrap container that pins toasts to the top-right corner of the window.
-     position-fixed = stays in place even when scrolling; p-3 = space around it. -->
 <div class="toast-container position-fixed top-0 end-0 p-3">
-  <!-- Rendered only while the service says the budget is exceeded -->
   @if (embaucheService.budgetExceeded()) {
-    <!-- "toast show" = Bootstrap toast already visible; text-bg-danger = white text on red.
-         role="alert" tells screen readers to announce it. -->
     <div class="toast show text-bg-danger" role="alert">
       <div class="d-flex">
-        <!-- The message for the recruiter -->
         <div class="toast-body">Budget exceeded: more than 3 people have been hired!</div>
-        <!-- Close button: asks the service to hide the toast.
-             m-auto centers it vertically; btn-close-white makes the X white on red. -->
         <button type="button" class="btn-close btn-close-white me-2 m-auto"
                 aria-label="Close" (click)="embaucheService.hideBudgetToast()"></button>
       </div>

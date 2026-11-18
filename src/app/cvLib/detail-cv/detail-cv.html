@@ -21,11 +21,6 @@
   </article>
 </div>
 
-<!-- Slide 10: "Embaucher" button, as on slide 11 (blue button under the card).
-     It is OUTSIDE the flip card on purpose: inside, it would be visible only on the back side.
-     (click)="embaucher()" adds this CV to the hired list.
-     [disabled] is true when the person is already hired, so we cannot hire them twice.
-     The label changes accordingly. -->
 <div class="text-center mt-3">
   <button type="button" class="btn btn-primary" (click)="embaucher()"
           [disabled]="embaucheService.isHired(cv)">

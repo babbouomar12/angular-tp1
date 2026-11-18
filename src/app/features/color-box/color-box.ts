@@ -8,7 +8,7 @@ export class ColorBox {
  /** Color typed by the user. '' means "no color typed", so the CSS default color is used. */
  protected readonly color = signal('');
  protected onColorTyped(value: string): void {
- this.color.set(value.trim());
+ this.color.set(value);
  }
  protected reset(input: HTMLInputElement): void {
  this.color.set('');

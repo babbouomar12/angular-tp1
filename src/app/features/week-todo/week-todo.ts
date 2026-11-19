@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { DayTodo } from './day-todo/day-todo';
+import { TodoComponent } from '../todo/todo';
 
 @Component({
   selector: 'app-week-todo',
-  imports: [DayTodo],
+  imports: [TodoComponent],
   templateUrl: './week-todo.html',
   styleUrl: './week-todo.css',
 })

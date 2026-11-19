@@ -1,22 +1,26 @@
-<h2>Exercise 8 : Todo service</h2>
+@if (day(); as d) {
+  <h5 class="text-center">{{ d }}</h5>
+} @else {
+  <h2>Exercise 8 : Todo service</h2>
+}
 
 <div class="row g-2 mb-3">
-  <div class="col-md-4">
+  <div [class.col-12]="day()" [class.col-md-4]="!day()">
     <input type="text" class="form-control" placeholder="Name" [(ngModel)]="name"
            (keyup.enter)="add()">
   </div>
-  <div class="col-md-5">
+  <div [class.col-12]="day()" [class.col-md-5]="!day()">
     <input type="text" class="form-control" placeholder="Content" [(ngModel)]="content"
            (keyup.enter)="add()">
   </div>
-  <div class="col-md-3 d-flex gap-2">
+  <div class="d-flex gap-2" [class.col-12]="day()" [class.col-md-3]="!day()">
     <button type="button" class="btn btn-primary" (click)="add()">Add</button>
     <button type="button" class="btn btn-outline-secondary" (click)="log()">Log todos</button>
   </div>
 </div>
 
 <ul class="list-group">
-  @for (todo of todoService.list(); track todo) {
+  @for (todo of todos(); track todo) {
     <li class="list-group-item d-flex justify-content-between align-items-center">
       <span><strong>{{ todo.name }}</strong> : {{ todo.content }}</span>
       <button type="button" class="btn btn-sm btn-danger" (click)="remove(todo)">Delete</button>

@@ -1,10 +1,11 @@
 import { Component, inject, input } from '@angular/core';
 import { Personne } from '../../Model/Personne';
 import { EmbaucheService } from '../../services/embauche.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-detail-cv',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './detail-cv.html',
   styleUrl: './detail-cv.css',
 })

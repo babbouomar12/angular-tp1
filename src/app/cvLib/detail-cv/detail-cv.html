@@ -16,6 +16,7 @@
         <dt>Identifiant du CV</dt><dd>{{ cv.id }}</dd>
         <dt>CIN</dt><dd>{{ cv.cin }}</dd>
         <dt>Métier</dt><dd>{{ cv.job }}</dd>
+<button [routerLink] = "['/cv',cv.id]">Details CV</button>
       </dl>
     </div>
   </article>

@@ -13,6 +13,20 @@ import { CvService } from '../../services/cv.service';
   styleUrl: './cv.css',
 })
 export class Cv {
-  readonly personnes: Personne[] = inject(CvService).getCvs();
+  readonly personnes = signal<Personne[]>([]);
   readonly selection = signal<Personne | null>(null);
+  private readonly cvService = inject(CvService);
+  constructor() {
+  this.cvService.getCvsFromApi().subscribe({
+    next: (data) => {
+      this.personnes.set(data);
+    },
+    error: (err) => {
+      console.error(err);
+    },
+    complete: () => {
+      console.log("Requete terminée")
+    }
+  });
+  }
 }

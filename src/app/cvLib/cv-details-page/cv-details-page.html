@@ -1,0 +1,14 @@
+<h2>Identifiant du cv : {{ id () }}</h2>
+@if (personne.value(); as cv) {
+
+  <app-detail-cv [personne]="cv" />
+
+  <button class="btn btn-danger" (click)="deleteCv()">
+    Delete
+  </button>
+
+} @else {
+  <div class="alert alert-danger">
+    CV introuvable
+  </div>
+}

@@ -20,5 +20,6 @@ export class Navbar {
  { label: 'Rainbow', path: '/rainbow' },
  { label: 'Todo', path: '/todo' },
  { label: 'Week Todo', path: '/week-todo' },
+ { label: 'Login', path: '/login' },
  ];
 }

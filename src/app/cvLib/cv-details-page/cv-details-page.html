@@ -1,10 +1,24 @@
 <h2>Identifiant du cv : {{ id () }}</h2>
-@if (personne.value(); as cv) {
+@if (personne.isLoading()) {
+  <div class="alert alert-info" role="status">
+    Chargement du CV...
+  </div>
+} @else if (personne.status() === 'error') {
+  <div class="alert alert-danger" role="alert">
+    Une erreur s'est produite lors du chargement du CV.
+  </div>
+} @else if (personne.value(); as cv) {
 
   <app-detail-cv [personne]="cv" />
 
-  <button class="btn btn-danger" (click)="deleteCv()">
-    Delete
+  @if (deleteError(); as message) {
+    <div class="alert alert-danger" role="alert">{{ message }}</div>
+  }
+  @if (deleting()) {
+    <p role="status">Suppression en cours...</p>
+  }
+  <button class="btn btn-danger" (click)="deleteCv()" [disabled]="deleting()">
+    {{ deleting() ? 'Suppression...' : 'Delete' }}
   </button>
 
 } @else {

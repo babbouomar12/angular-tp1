@@ -2,8 +2,8 @@ import { Injectable , inject} from '@angular/core';
 import { Personne } from '../Model/Personne';
 import { HttpClient } from '@angular/common/http';
 import { ToastService } from './toast';
-import { rxResource } from '@angular/core/rxjs-interop';
-import { catchError, Observable, of } from 'rxjs';@Injectable({
+import { AuthService } from './auth.service';
+import { catchError, Observable, of, tap, throwError } from 'rxjs';@Injectable({
   providedIn: 'root',
 })
 export class CvService {
@@ -15,13 +15,22 @@ export class CvService {
   ];
   private readonly toastService = inject(ToastService);
   private readonly http = inject(HttpClient);
+  private readonly authService = inject(AuthService);
   private readonly apiUrl =
   'https://apilb.tridevs.net/api/Personnes';
   getCvs(): Personne[] {
     return this.personnes;
   }
-  deleteCv(id: number): void {
-  this.personnes = this.personnes.filter(p => p.id !== id);
+  deleteCv(id: number): Observable<unknown> {
+    if (!this.authService.isAuthenticated()) {
+      return throwError(() => new Error('Veuillez vous connecter avant de supprimer un CV.'));
+    }
+    // Page 14: the registered interceptor attaches the token centrally.
+    return this.http.delete(`${this.apiUrl}/${id}`).pipe(
+      tap(() => {
+        this.personnes = this.personnes.filter(p => p.id !== id);
+      }),
+    );
   }
   getCvsFromApi(): Observable<Personne[]> {
   return this.http.get<Personne[]>(this.apiUrl).pipe(

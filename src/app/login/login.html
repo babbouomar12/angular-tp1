@@ -1,0 +1,35 @@
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="email">Email :</label>
+    <input id="email" type="email" formControlName="email" class="form-control" />
+  </div>
+  @if (email.invalid && (email.touched || email.dirty)) {
+  <div class="text-danger">
+    @if (email.errors?.['required']) {
+      <small>L'email est obligatoire.</small>
+    }
+    @if (email.errors?.['email']) {
+      <small>Le format de l'email est invalide.</small>
+    }
+    @if (email.errors?.['blacklisted']) {
+        <small>Cet email est interdit.</small>
+    }
+  </div>
+    }
+
+  <div>
+    <label for="password">Password :</label>
+    <input id="password" type="password" formControlName="password" class="form-control" />
+  </div>
+
+  @if (loginError(); as message) {
+    <div class="alert alert-danger mt-3" role="alert">{{ message }}</div>
+  }
+  @if (submitting()) {
+    <p role="status">Connexion en cours...</p>
+  }
+
+  <button type="submit" class="btn btn-success" [disabled]="loginForm.invalid || submitting()">
+    {{ submitting() ? 'Connexion...' : 'Envoyer' }}
+  </button>
+</form>

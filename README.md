@@ -4,7 +4,7 @@ Application Angular regroupant les exercices de composants, liaison de données,
 directives, services et formulaires. Cette branche fonctionne avec des données
 en mémoire, sans serveur applicatif.
 
-Le [TP2](https://github.com/babbouomar12/angular-tp1/tree/tp2) ajoute les appels HTTP,
+Le [TP2](https://github.com/babbouomar12/angular-tp1/tree/tp2-final) ajoute les appels HTTP,
 la connexion à l'API du cours, les guards et un intercepteur.
 
 ## Installation

@@ -24,10 +24,11 @@ export class TodoComponent {
   });
 
   protected add(): void {
-    if (!this.name.trim()) return;
+    if (!this.name.trim() || !this.content.trim()) return;
     this.todoService.addTodo(new Todo(this.name.trim(), this.content.trim(), this.day() ?? ''));
     this.name = '';
     this.content = '';
+    this.todoService.logTodos();
   }
 
   protected remove(todo: Todo): void {

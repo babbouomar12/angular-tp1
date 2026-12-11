@@ -27,7 +27,7 @@ export class LoginComponent {
 
   onSubmit() {
     if (this.loginForm.valid) {
-      console.log(this.loginForm.value); // l'appel API viendra à l'étape 12
+      console.log('Formulaire valide (TP1, sans appel serveur).');
     }
   }
 }

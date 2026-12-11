@@ -1,59 +1,51 @@
-# Rt4Tp1
+# TP2 Angular — HTTP et authentification
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+Travail du groupe 9. Cette branche conserve les exercices du
+[TP1](https://github.com/babbouomar12/angular-tp1/tree/tp1) et ajoute la
+consultation de CV par HTTP, une page de détail, la connexion, les guards
+et la suppression authentifiée.
 
-## Development server
+## Installation
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Utiliser Node.js 24 LTS (24.15 ou plus récent) et npm.
 
 ```bash
-ng generate component component-name
+npm ci
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+L'application est disponible sur `http://localhost:4200`. Elle utilise
+l'API du cours `https://apilb.tridevs.net/api`. Un compte existant sur ce
+service est nécessaire pour une connexion réelle ; aucun identifiant
+n'est fourni dans le dépôt.
+
+## Parcours disponibles
+
+- Exercices locaux : `/color`, `/ttc`, `/miniword`, `/rainbow`,
+  `/todo` et `/week-todo`.
+- `/cv` : liste publique, sélection et embauche.
+- `/cv/:id` : détail et suppression, protégés par un guard.
+- `/login` : formulaire validé, connexion et stockage du jeton.
+
+L'intercepteur joint le jeton aux requêtes de l'API du cours. En cas d'échec
+de lecture, les CV de démonstration restent consultables. Une suppression
+échouée n'est jamais présentée comme réussie.
+
+Le [guide TP2](docs/TP2.md) décrit le contrat HTTP, les règles d'accès,
+les limites et les vérifications manuelles. Le [guide TP1](docs/TP1.md)
+présente les exercices conservés.
+
+## Vérifications
 
 ```bash
-ng generate --help
+npm run build
+npm test -- --watch=false
+npm run test:logic
 ```
 
-## Building
+Le build est placé dans `dist/rt4-tp1`. Les tests de composants et de logique
+utilisent des réponses simulées ; ils ne modifient aucune donnée distante.
+Une validation complète de la connexion réelle nécessite un compte de l'API.
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Le guard vérifie la présence du jeton, pas son expiration. Aucun écran de
+déconnexion n'est implémenté ; les détails figurent dans le guide.

@@ -1,4 +1,4 @@
-// Run with Node 26: node --test scripts/page12.test.mjs
+// Run with Node 24.15 or newer: npm run test:logic
 // Compile project TypeScript in memory; no browser or live API is used.
 import '@angular/compiler';
 import { registerHooks } from 'node:module';

@@ -1,0 +1,4 @@
+/* Rouge seulement si invalide ET déjà touché */
+input.ng-invalid.ng-touched {
+  border: 1px solid red;
+}

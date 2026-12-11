@@ -7,6 +7,8 @@ import { Miniword } from './miniword/miniword';
 import { TodoComponent } from './features/todo/todo';
 import { WeekTodo } from './features/week-todo/week-todo';
 
+import { LoginComponent } from './login/login';
+
 export const routes: Routes = [
  { path: '', pathMatch: 'full', redirectTo: 'color' },
  { path: 'color', component: ColorBox },
@@ -16,4 +18,5 @@ export const routes: Routes = [
  { path: 'rainbow', component: Rainbow },
  { path: 'todo', component: TodoComponent },
  { path: 'week-todo', component: WeekTodo },
+ { path: 'login', component: LoginComponent },
 ];

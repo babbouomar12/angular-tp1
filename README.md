@@ -1,7 +1,7 @@
 # TP2 Angular — HTTP et authentification
 
 Travail du groupe 9. Cette branche conserve les exercices du
-[TP1](https://github.com/babbouomar12/angular-tp1/tree/tp1) et ajoute la
+[TP1](https://github.com/babbouomar12/angular-tp1/tree/tp1-final) et ajoute la
 consultation de CV par HTTP, une page de détail, la connexion, les guards
 et la suppression authentifiée.
 
